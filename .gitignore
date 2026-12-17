@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments and builders
+.venv/
+venv/
+build/
+dist/
+.mplconfig/
+
+# Local caches
+*.log
+.DS_Store
+
+

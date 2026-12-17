@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "model": "linear",
+      "method": "analytic",
+      "duration_s": 3600.0,
+      "sample_dt_s": 0.1,
+      "n_samples": 36001,
+      "solver_nfev": 0,
+      "solver_nsteps": 0,
+      "solver_wall_time_s": 0.012279238999781228,
+      "total_wall_time_s": 0.015981672999714647,
+      "relative_energy_drift": 6.969156054929994e-16,
+      "max_constraint_error_m": null
+    },
+    {
+      "model": "linear",
+      "method": "dop853",
+      "duration_s": 3600.0,
+      "sample_dt_s": 0.1,
+      "n_samples": 36001,
+      "solver_nfev": 160892,
+      "solver_nsteps": 10726,
+      "solver_wall_time_s": 2.8651144150003347,
+      "total_wall_time_s": 3.4263482810001733,
+      "relative_energy_drift": 8.631351694243408e-09,
+      "max_constraint_error_m": null
+    },
+    {
+      "model": "linear",
+      "method": "rk45",
+      "duration_s": 3600.0,
+      "sample_dt_s": 0.1,
+      "n_samples": 36001,
+      "solver_nfev": 383768,
+      "solver_nsteps": 63961,
+      "solver_wall_time_s": 6.63136976099986,
+      "total_wall_time_s": 7.457081435999953,
+      "relative_energy_drift": 1.251793198135108e-06,
+      "max_constraint_error_m": null
+    },
+    {
+      "model": "linear",
+      "method": "rk4",
+      "duration_s": 3600.0,
+      "sample_dt_s": 0.1,
+      "n_samples": 36001,
+      "solver_nfev": 772352,
+      "solver_nsteps": 193088,
+      "solver_wall_time_s": 5.457229618999918,
+      "total_wall_time_s": 5.458681857999636,
+      "relative_energy_drift": 1.1807927219406208e-07,
+      "max_constraint_error_m": null
+    },
+    {
+      "model": "nonlinear",
+      "method": "dop853",
+      "duration_s": 3600.0,
+      "sample_dt_s": 0.1,
+      "n_samples": 36001,
+      "solver_nfev": 235382,
+      "solver_nsteps": 13700,
+      "solver_wall_time_s": 3.5263973040000565,
+      "total_wall_time_s": 4.66216554499988,
+      "relative_energy_drift": 1.2197584461551752e-09,
+      "max_constraint_error_m": 3.552713678800501e-15
+    },
+    {
+      "model": "nonlinear",
+      "method": "rk45",
+      "duration_s": 600.0,
+      "sample_dt_s": 0.05,
+      "n_samples": 12001,
+      "solver_nfev": 62408,
+      "solver_nsteps": 10401,
+      "solver_wall_time_s": 1.1288999869998406,
+      "total_wall_time_s": 1.5455655079999815,
+      "relative_energy_drift": 2.3475497695292592e-07,
+      "max_constraint_error_m": 3.552713678800501e-15
+    },
+    {
+      "model": "nonlinear",
+      "method": "rk4",
+      "duration_s": 600.0,
+      "sample_dt_s": 0.05,
+      "n_samples": 12001,
+      "solver_nfev": 506368,
+      "solver_nsteps": 126592,
+      "solver_wall_time_s": 5.5672887040000205,
+      "total_wall_time_s": 5.571346906000144,
+      "relative_energy_drift": 2.0931892211711277e-11,
+      "max_constraint_error_m": 0.0
+    }
+  ]
+}

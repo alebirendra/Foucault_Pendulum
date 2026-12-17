@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "all_passed": true
+  },
+  "metadata": {
+    "generated_utc": "2026-12-16T15:04:36+00:00",
+    "package_version": "1.0.0",
+    "python": "3.12.3",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "duration_s": "18.49",
+    "model_defaults": {
+      "latitude_deg": 48.8566,
+      "length_m": 10.0,
+      "gravity_m_s2": 9.80665,
+      "earth_rotation_rate_rad_s": 7.292115857915991e-05,
+      "amplitude_deg": 1.0
+    }
+  },
+  "results": [
+    {
+      "name": "Linear model vs closed-form solution (30 min)",
+      "category": "Analytical",
+      "passed": true,
+      "expected": "0 (closed-form state)",
+      "measured": "max rel. position 1.806e-10, rel. velocity 1.806e-10",
+      "error": "1.806e-10 (position)",
+      "tolerance": "< 1.000e-09 relative",
+      "notes": "DOP853, rtol=1e-12, atol=1e-14. The closed-form solution uses the exact linear eigenfrequency sqrt(omega_0^2 + Omega_z^2).",
+      "metrics": {
+        "max_position_error_m": 3.1515099597110626e-11,
+        "max_relative_position_error": 1.8057738748156262e-10,
+        "max_velocity_error_m_s": 3.1214625119053206e-11,
+        "max_relative_velocity_error": 1.806102803009539e-10,
+        "nfev": 142187,
+        "nsteps": 9479
+      }
+    },
+    {
+      "name": "RK4 global error convergence order",
+      "category": "Numerical convergence",
+      "passed": true,
+      "expected": "4.0",
+      "measured": "3.9996",
+      "error": "3.590e-04",
+      "tolerance": "|order - 4| < 0.05",
+      "notes": "Normalised full-state error (position and velocity, with velocity scaled by the linear mode frequency) versus the closed-form linear solution at t=400 s for h = 0.2, 0.1, 0.05, 0.025 s. Using all four state components avoids accidental cancellation of the phase error in one coordinate. A log-log least-squares fit gives the order.",
+      "metrics": {
+        "step_s": [
+          0.2,
+          0.1,
+          0.05,
+          0.025
+        ],
+        "relative_errors": [
+          0.0050751624981716405,
+          0.00031741871362456306,
+          1.9840368649737185e-05,
+          1.2400461619673286e-06
+        ],
+        "fitted_order": 3.9996409867139024,
+        "reference_order": 4.0
+      }
+    },
+    {
+      "name": "Energy conservation, linear model (RK4, h=0.02 s, 10 min)",
+      "category": "Physical consistency",
+      "passed": true,
+      "expected": "0",
+      "measured": "1.889e-08 relative drift",
+      "error": "1.889e-08",
+      "tolerance": "< 1.000e-07 relative to initial oscillation energy",
+      "notes": "The Coriolis term does no work, so kinetic plus spring energy is conserved.",
+      "metrics": {
+        "relative_energy_drift": 1.8891023470201026e-08,
+        "max_energy_drift_J": 2.8213489530748426e-10,
+        "initial_oscillation_energy_J": 0.014934865532962147
+      }
+    },
+    {
+      "name": "Nonlinear precession rate vs -Omega sin(latitude) (1 h)",
+      "category": "Analytical",
+      "passed": true,
+      "expected": "-5.491438922e-05 rad s^-1 (-11.32691 deg h^-1)",
+      "measured": "-5.490812419e-05 rad s^-1 (-11.32561 deg h^-1)",
+      "error": "1.141e-04 relative",
+      "tolerance": "< 2.000e-03 relative; R^2 > 0.999",
+      "notes": "Amplitude 1 deg, L=10 m, Paris latitude. The remaining offset is the physical finite-amplitude correction of the nonlinear spherical pendulum (order theta_0^2) plus a small fit-window effect.",
+      "metrics": {
+        "expected_rate_rad_s": -5.49143892202072e-05,
+        "measured_rate_rad_s": -5.490812419369166e-05,
+        "relative_error": 0.00011408715647225877,
+        "r_squared": 0.9999998533844513,
+        "quality": 0.9999999143504871,
+        "direction": "clockwise",
+        "window_s": 12.69999999998845
+      }
+    },
+    {
+      "name": "Energy conservation, nonlinear model (DOP853, 1 h)",
+      "category": "Physical consistency",
+      "passed": true,
+      "expected": "0",
+      "measured": "1.220e-09 relative drift",
+      "error": "1.220e-09",
+      "tolerance": "< 1.000e-08 relative to initial oscillation energy",
+      "notes": "Energy is kinetic plus gravitational potential. Coriolis and constraint forces do no work; the optional centrifugal tidal term is off.",
+      "metrics": {
+        "relative_energy_drift": 1.2197584461551752e-09,
+        "max_energy_drift_J": 1.821831574488897e-11,
+        "initial_oscillation_energy_J": 0.014936002945759697
+      }
+    },
+    {
+      "name": "Length constraint after projection (1 h)",
+      "category": "Physical consistency",
+      "passed": true,
+      "expected": "0",
+      "measured": "3.553e-15 m",
+      "error": "3.553e-15",
+      "tolerance": "< 1.000e-12 m",
+      "notes": "Saved nonlinear states are projected onto |r| = L and r.v = 0. The unprojected solver drift is measured separately.",
+      "metrics": {
+        "max_constraint_error_m": 3.552713678800501e-15,
+        "min_tension_N": 9.805156384548479
+      }
+    },
+    {
+      "name": "Nonlinear model approaches linear model at 1 deg (10 min)",
+      "category": "Model consistency",
+      "passed": true,
+      "expected": "0 as amplitude -> 0",
+      "measured": "1.127e-02 relative to release displacement",
+      "error": "1.127e-02",
+      "tolerance": "< 0.02 (2%)",
+      "notes": "The 1 deg nonlinear trajectory is compared with the closed-form linear trajectory at the same saved times. The difference is dominated by the physical amplitude-dependent frequency shift -theta_0^2/16 and precession correction.",
+      "metrics": {
+        "duration_s": 600.0,
+        "max_horizontal_difference_m": 0.001967734956106474,
+        "max_relative_difference": 0.011274863229765317,
+        "amplitude_deg": 1.0
+      }
+    },
+    {
+      "name": "Length constraint without projection (DOP853, 10 min)",
+      "category": "Physical consistency",
+      "passed": true,
+      "expected": "0",
+      "measured": "1.814e-12 m",
+      "error": "1.814e-12",
+      "tolerance": "< 1.000e-08 m",
+      "notes": "The equations of motion are integrated directly; no projection is applied. This measures the intrinsic drift of the DOP853 solution on the constraint manifold.",
+      "metrics": {
+        "max_constraint_error_m": 1.8136603330276557e-12,
+        "duration_s": 600.0
+      }
+    },
+    {
+      "name": "Nonlinear planar period vs elliptic integral (20 deg)",
+      "category": "Analytical",
+      "passed": true,
+      "expected": "2.021796497202 s",
+      "measured": "2.021796497202 s",
+      "error": "7.776e-14 relative",
+      "tolerance": "< 1.000e-08 relative",
+      "notes": "With Omega=0 and motion released from rest in a vertical plane, the spherical model reduces exactly to the planar pendulum. The reference period is 4 sqrt(L/g) K(sin^2(theta_0/2)), evaluated by SciPy's ellipk. Mean of 28 periods; spacing of period estimates 7.83e-11 s.",
+      "metrics": {
+        "expected_period_s": 2.0217964972023017,
+        "measured_period_s": 2.0217964972021445,
+        "period_std_s": 7.828907013938954e-11,
+        "n_periods": 28,
+        "relative_error": 7.775638176466378e-14,
+        "amplitude_deg": 20.0
+      }
+    },
+    {
+      "name": "Zero precession at the equator (linear, 30 min)",
+      "category": "Symmetry",
+      "passed": true,
+      "expected": "0 rad s^-1",
+      "measured": "0.000e+00 rad s^-1",
+      "error": "0.000e+00 rad s^-1 (absolute)",
+      "tolerance": "< 1e-10 rad s^-1",
+      "notes": "At latitude 0, Omega_z = Omega sin(0) = 0 and the linear horizontal equations decouple.",
+      "metrics": {
+        "absolute_rate_rad_s": 0.0,
+        "r_squared": 1.0
+      }
+    },
+    {
+      "name": "Precession-rate latitude sweep (linear, 6 latitudes)",
+      "category": "Symmetry",
+      "passed": true,
+      "expected": "-Omega sin(latitude) at every latitude",
+      "measured": "maximum relative error 6.029e-07",
+      "error": "6.029e-07 (maximum over sweep)",
+      "tolerance": "< 1.000e-03 relative",
+      "notes": "DOP853 at 30 min per latitude, 0.2 s samples. The fit returns the sign automatically: clockwise in the north, counter-clockwise in the south.",
+      "metrics": {
+        "latitudes": [
+          {
+            "latitude_deg": -90.0,
+            "expected_rate_rad_s": 7.292115857915991e-05,
+            "measured_rate_rad_s": 7.292120254041715e-05,
+            "relative_error": 6.028601039598998e-07,
+            "r_squared": 0.9999993791341734
+          },
+          {
+            "latitude_deg": -60.0,
+            "expected_rate_rad_s": 6.315157580294605e-05,
+            "measured_rate_rad_s": 6.315161387438972e-05,
+            "relative_error": 6.028581740283357e-07,
+            "r_squared": 0.9999993791341767
+          },
+          {
+            "latitude_deg": -30.0,
+            "expected_rate_rad_s": 3.646057928957995e-05,
+            "measured_rate_rad_s": 3.646060126993474e-05,
+            "relative_error": 6.028525936894509e-07,
+            "r_squared": 0.9999993791341835
+          },
+          {
+            "latitude_deg": 30.0,
+            "expected_rate_rad_s": -3.646057928957995e-05,
+            "measured_rate_rad_s": -3.646060126993474e-05,
+            "relative_error": 6.028525936894509e-07,
+            "r_squared": 0.9999993791341835
+          },
+          {
+            "latitude_deg": 60.0,
+            "expected_rate_rad_s": -6.315157580294605e-05,
+            "measured_rate_rad_s": -6.315161387438972e-05,
+            "relative_error": 6.028581740283357e-07,
+            "r_squared": 0.9999993791341767
+          },
+          {
+            "latitude_deg": 90.0,
+            "expected_rate_rad_s": -7.292115857915991e-05,
+            "measured_rate_rad_s": -7.292120254041715e-05,
+            "relative_error": 6.028601039598998e-07,
+            "r_squared": 0.9999993791341734
+          }
+        ],
+        "max_relative_error": 6.028601039598998e-07
+      }
+    },
+    {
+      "name": "Nonlinear RK4 vs DOP853 trajectory agreement (5 min)",
+      "category": "Solver comparison",
+      "passed": true,
+      "expected": "0 as h -> 0 (DOP853 is the independent reference)",
+      "measured": "1.232e-09 relative to release displacement",
+      "error": "1.232e-09",
+      "tolerance": "< 1.000e-05 relative",
+      "notes": "RK4 with h=0.005 s and projection after every substep is compared with DOP853 at rtol=1e-11. The two solvers use unrelated error estimators.",
+      "metrics": {
+        "duration_s": 300.0,
+        "rk4_step_s": 0.005,
+        "max_horizontal_difference_m": 2.14963346269322e-10,
+        "max_relative_difference": 1.2317117816491861e-09,
+        "rk4_nfev": 249984,
+        "dop853_nfev": 25643
+      }
+    },
+    {
+      "name": "Precession period at the pole equals one sidereal day",
+      "category": "Formula / units",
+      "passed": true,
+      "expected": "86164.0905 s (sidereal day)",
+      "measured": "86164.0905 s",
+      "error": "0.000e+00",
+      "tolerance": "< 1.000e-12 relative",
+      "notes": "Exact consistency check of the parameter layer: at phi=90 deg, 2*pi/(Omega sin phi) = 2*pi/Omega = sidereal day 86164.0905 s. The solar day (86400 s) is not the rotation period used here.",
+      "metrics": {
+        "measured_period_s": 86164.0905,
+        "sidereal_day_s": 86164.0905,
+        "relative_error": 0.0,
+        "rotation_rate_rad_s": 7.292115857915991e-05
+      }
+    }
+  ]
+}

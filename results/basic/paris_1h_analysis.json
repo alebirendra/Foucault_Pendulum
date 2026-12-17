@@ -1,0 +1,22 @@
+{
+  "precession": {
+    "rate_rad_s": -5.490812419369166e-05,
+    "rate_deg_per_hour": -11.325613598203313,
+    "period_s": 114430.88612925982,
+    "period_hours": 31.786357258127726,
+    "direction": "clockwise",
+    "r_squared": 0.9999998533844513,
+    "window_periods": 2.0,
+    "window_s": 12.69999999998845,
+    "discard_fraction": 0.1,
+    "quality": 0.9999999143504871
+  },
+  "oscillation_frequency_rad_s": 0.9902664440541038,
+  "oscillation_period_s": 6.344944176293124,
+  "energy_drift_absolute_J": 1.821831574488897e-11,
+  "energy_drift_relative": 1.2197584461551752e-09,
+  "constraint_error_max_m": 3.552713678800501e-15,
+  "tension_min_N": 9.805156384548479,
+  "tension_max_N": 9.809653784150234,
+  "tension_mean_N": 9.80739706587926
+}

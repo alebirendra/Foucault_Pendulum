@@ -1,0 +1,141 @@
+{
+  "description": "Analytical reference cases for the Foucault pendulum package. All values are evaluated from closed-form formulas.",
+  "constants": {
+    "sidereal_day_s": 86164.0905,
+    "earth_rotation_rate_rad_s": 7.292115857915991e-05,
+    "standard_gravity_m_s2": 9.80665
+  },
+  "default_paris_case": {
+    "latitude_deg": 48.8566,
+    "length_m": 10.0,
+    "amplitude_deg": 1.0,
+    "natural_frequency_rad_s": 0.9902853124226371,
+    "natural_period_s": 6.344823283108564,
+    "linear_mode_frequency_rad_s": 0.9902853139452236,
+    "precession_rate_rad_s": -5.49143892202072e-05,
+    "precession_rate_deg_per_hour": -11.326905852683675,
+    "precession_period_hours": 31.782730843013535
+  },
+  "precession_cases": [
+    {
+      "latitude_deg": -90.0,
+      "precession_rate_rad_s": 7.292115857915991e-05,
+      "precession_rate_deg_per_hour": 15.041068645644206,
+      "precession_period_s": 86164.0905,
+      "precession_period_hours": 23.934469583333335,
+      "linear_mode_frequency_rad_s": 0.990285315107467
+    },
+    {
+      "latitude_deg": -60.0,
+      "precession_rate_rad_s": 6.315157580294605e-05,
+      "precession_rate_deg_per_hour": 13.025947547193486,
+      "precession_period_s": 99493.72168930856,
+      "precession_period_hours": 27.637144913696822,
+      "linear_mode_frequency_rad_s": 0.9902853144362596
+    },
+    {
+      "latitude_deg": -30.0,
+      "precession_rate_rad_s": 3.646057928957995e-05,
+      "precession_rate_deg_per_hour": 7.520534322822102,
+      "precession_period_s": 172328.18100000004,
+      "precession_period_hours": 47.86893916666668,
+      "linear_mode_frequency_rad_s": 0.9902853130938446
+    },
+    {
+      "latitude_deg": 0.0,
+      "precession_rate_rad_s": -0.0,
+      "precession_rate_deg_per_hour": -0.0,
+      "precession_period_s": null,
+      "precession_period_hours": null,
+      "linear_mode_frequency_rad_s": 0.9902853124226371
+    },
+    {
+      "latitude_deg": 30.0,
+      "precession_rate_rad_s": -3.646057928957995e-05,
+      "precession_rate_deg_per_hour": -7.520534322822102,
+      "precession_period_s": 172328.18100000004,
+      "precession_period_hours": 47.86893916666668,
+      "linear_mode_frequency_rad_s": 0.9902853130938446
+    },
+    {
+      "latitude_deg": 48.8566,
+      "precession_rate_rad_s": -5.49143892202072e-05,
+      "precession_rate_deg_per_hour": -11.326905852683675,
+      "precession_period_s": 114417.83103484873,
+      "precession_period_hours": 31.782730843013535,
+      "linear_mode_frequency_rad_s": 0.9902853139452236
+    },
+    {
+      "latitude_deg": 60.0,
+      "precession_rate_rad_s": -6.315157580294605e-05,
+      "precession_rate_deg_per_hour": -13.025947547193486,
+      "precession_period_s": 99493.72168930856,
+      "precession_period_hours": 27.637144913696822,
+      "linear_mode_frequency_rad_s": 0.9902853144362596
+    },
+    {
+      "latitude_deg": 90.0,
+      "precession_rate_rad_s": -7.292115857915991e-05,
+      "precession_rate_deg_per_hour": -15.041068645644206,
+      "precession_period_s": 86164.0905,
+      "precession_period_hours": 23.934469583333335,
+      "linear_mode_frequency_rad_s": 0.990285315107467
+    }
+  ],
+  "planar_pendulum_cases": [
+    {
+      "length_m": 1.0,
+      "gravity_m_s2": 9.80665,
+      "amplitude_deg": 1.0,
+      "exact_period_s": 2.0064474924570668,
+      "small_angle_period_s": 2.0064092925890407,
+      "period_ratio_to_small_angle": 1.0000190389210053,
+      "exact_frequency_rad_s": 3.1314975003334315
+    },
+    {
+      "length_m": 1.0,
+      "gravity_m_s2": 9.80665,
+      "amplitude_deg": 5.0,
+      "exact_period_s": 2.0073646894898,
+      "small_angle_period_s": 2.0064092925890407,
+      "period_ratio_to_small_angle": 1.0004761724859867,
+      "exact_frequency_rad_s": 3.1300666690398677
+    },
+    {
+      "length_m": 1.0,
+      "gravity_m_s2": 9.80665,
+      "amplitude_deg": 10.0,
+      "exact_period_s": 2.010235892602306,
+      "small_angle_period_s": 2.0064092925890407,
+      "period_ratio_to_small_angle": 1.0019071881432167,
+      "exact_frequency_rad_s": 3.125596020995242
+    },
+    {
+      "length_m": 1.0,
+      "gravity_m_s2": 9.80665,
+      "amplitude_deg": 20.0,
+      "exact_period_s": 2.0217964972023017,
+      "small_angle_period_s": 2.0064092925890407,
+      "period_ratio_to_small_angle": 1.007669025791545,
+      "exact_frequency_rad_s": 3.1077239058797756
+    },
+    {
+      "length_m": 1.0,
+      "gravity_m_s2": 9.80665,
+      "amplitude_deg": 30.0,
+      "exact_period_s": 2.0413384658583684,
+      "small_angle_period_s": 2.0064092925890407,
+      "period_ratio_to_small_angle": 1.017408797595956,
+      "exact_frequency_rad_s": 3.0779733063706076
+    },
+    {
+      "length_m": 1.0,
+      "gravity_m_s2": 9.80665,
+      "amplitude_deg": 45.0,
+      "exact_period_s": 2.0866121798349586,
+      "small_angle_period_s": 2.0064092925890407,
+      "period_ratio_to_small_angle": 1.0399733431968037,
+      "exact_frequency_rad_s": 3.0111897974622948
+    }
+  ]
+}
